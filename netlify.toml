@@ -1,0 +1,15 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+# Netlify Edge Functions — routes all requests through the Hono worker
+[[edge_functions]]
+  path = "/*"
+  function = "hono-handler"
+
+[context.production.environment]
+  # Set OPENAI_API_KEY in Netlify Dashboard → Site Settings → Environment Variables
+  # Do NOT put the actual key here — set it in the Netlify dashboard
